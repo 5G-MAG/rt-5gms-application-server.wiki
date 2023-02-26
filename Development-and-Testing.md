@@ -1,6 +1,6 @@
 # Developing and Testing the 5GMS Application Server
 
-While the instructions in the main project [README](https://github.com/5G-MAG/rt-5gms-application-server#readme) tell you how to install the 5GMS Application Server as a system-wide application, during development it is usually more appropriate to have one or more local clones of the repository that are being use for development and testing. This page provides details of one suggested way to arrange your development environment to ensure separation from the main system during development and testing.
+While the instructions in the main project [README](https://github.com/5G-MAG/rt-5gms-application-server#readme) tell you how to install the 5GMS Application Server as a system-wide application, during development it is usually more appropriate to have one or more local clones of the repository that are being used for development and testing. This page provides details of one suggested way to arrange your development environment to ensure separation from the main system during development and testing.
 
 # Prerequisites
 
