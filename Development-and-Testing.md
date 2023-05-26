@@ -1,6 +1,6 @@
-# Developing and Testing the 5GMS Application Server
+# Developing and Testing the 5GMSd Application Server
 
-While the instructions in the main project [README](https://github.com/5G-MAG/rt-5gms-application-server#readme) tell you how to install the 5GMS Application Server as a system-wide application, during development it is usually more appropriate to have one or more local clones of the repository that are being used for development and testing. This page provides details of one suggested way to arrange your development environment to ensure separation from the main system during development and testing.
+While the instructions in the main project [README](https://github.com/5G-MAG/rt-5gms-application-server#readme) tell you how to install the 5GMSd Application Server as a system-wide application, during development it is usually more appropriate to have one or more local clones of the repository that are being used for development and testing. This page provides details of one suggested way to arrange your development environment to ensure separation from the main system during development and testing.
 
 # Prerequisites
 
@@ -68,7 +68,7 @@ By using a Python virtual environment you can use upgraded versions of existing 
    venv/bin/python3 -m pip install --upgrade pip build setuptools docopt PyYAML
    ```
 
-# Build and install the 5GMS Application Server
+# Build and install the 5GMSd Application Server
 
 ```bash
 cd ~/rt-5gms-application-server
@@ -79,12 +79,12 @@ venv/bin/python3 -m pip install .
 
 Save these configuration file contents as `~/rt-5gms-application-server/local-dev.conf`:
 ```ini
-### Defaults for the 5G-MAG Reference Tools: 5GMS applications
+### Defaults for the 5G-MAG Reference Tools: 5GMSd applications
 [DEFAULT]
 log_dir = /tmp/rt-5gms-as/logs
 run_dir = /tmp/rt-5gms-as
 
-### 5GMS Application Server specific configurations
+### 5GMSd Application Server specific configurations
 [5gms_as]
 log_level = debug
 cache_dir = /tmp/rt-5gms-as/cache
@@ -97,7 +97,7 @@ https_port = 8443
 #error_log = %(log_dir)s/application-server-error.log
 #pid_path = %(run_dir)s/application-server.pid
 
-### 5GMS Application Server nginx specific configuration
+### 5GMSd Application Server nginx specific configuration
 [5gms_as.nginx]
 root_temp = /tmp/rt-5gms-as
 #client_body_temp = %(root_temp)s/client-body-tmp
@@ -109,14 +109,14 @@ root_temp = /tmp/rt-5gms-as
 ```
 
 Using this configuration will:
-- Place all 5GMS Application Server cache directories and other temporary files and logs under the `/tmp/rt-5gms-as` directory for testing.
-- Change the default ports used for the 5GMS distribution service at reference point M4d. Note that this means that all URLs output by the 5GMS Application Function with respect to M4d will need to be manually modified to insert the new port numbers before use, e.g. if the AF publishes a URL starting `http://your.hostname/...` you will need to change that to `http://your.hostname:8080/...` in order to use the URL. This is necessary as the default ports of 80 and 443 are not available to normal unprivileged users. A normal user has to use ports with a number greater than 1024.
-- Turn on `debug` level output from the 5GMS Application Server in order to better see what it happening.
+- Place all 5GMSd Application Server cache directories and other temporary files and logs under the `/tmp/rt-5gms-as` directory for testing.
+- Change the default ports used for the 5GMSd distribution service at reference point M4d. Note that this means that all URLs output by the 5GMSd Application Function with respect to M4d will need to be manually modified to insert the new port numbers before use, e.g. if the AF publishes a URL starting `http://your.hostname/...` you will need to change that to `http://your.hostname:8080/...` in order to use the URL. This is necessary as the default ports of 80 and 443 are not available to normal unprivileged users. A normal user has to use ports with a number greater than 1024.
+- Turn on `debug` level output from the 5GMSd Application Server in order to better see what it happening.
 - Some settings above are commented out but may be useful while testing and so have been left in with their default values and prefixed with `#` to comment them out. If you wish to change one then remove the `#` and change the value to your desired setting.
 
-# Running the installed 5GMS Application server
+# Running the installed 5GMSd Application server
 
-To run the version of the 5GMS Application Server installed in the virtual environment with the `local-dev.conf` configuration (above), use:
+To run the version of the 5GMSd Application Server installed in the virtual environment with the `local-dev.conf` configuration (above), use:
 
 ```bash
 cd ~/rt-5gms-application-server
@@ -125,7 +125,7 @@ venv/bin/5gms-application-server -c local-dev.conf
 
 # Runtime configuration
 
-The 5GMS Application Server is configured at run-time for distribution of media via the interface at reference point M3. This is usually done by the [5GMS Application Function](https://github.com/5G-MAG/rt-5gms-application-function), but this project also contains a simple M3 client that can be used to push run-time configuration for testing.
+The 5GMSd Application Server is configured at run-time for distribution of media via the interface at reference point M3. This is usually done by the [5GMSd Application Function](https://github.com/5G-MAG/rt-5gms-application-function), but this project also contains a simple M3 client that can be used to push run-time configuration for testing.
 
 ## M3 test client
 
