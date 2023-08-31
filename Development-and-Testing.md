@@ -120,7 +120,7 @@ To run the version of the 5GMSd Application Server installed in the virtual envi
 
 ```bash
 cd ~/rt-5gms-application-server
-venv/bin/5gms-application-server -c local-dev.conf
+PATH="/usr/local/openresty/nginx/sbin:$PATH" venv/bin/5gms-application-server -c local-dev.conf
 ```
 
 # Runtime configuration
